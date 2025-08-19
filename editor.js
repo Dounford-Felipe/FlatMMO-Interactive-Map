@@ -98,7 +98,6 @@ let currentMap = {
     ]
 }
 function renderMap() {
-    resetRects();
 	document.getElementById("mapBg").setAttribute("href", "https://flatmmo.com/images/maps/" + currentMap.ingameId + ".png");
     if(currentMap.upperImg) {
 		document.getElementById("mapUpper").setAttribute("href", "https://flatmmo.com/images/maps/" + currentMap.ingameId + "_upper.png");
@@ -106,10 +105,12 @@ function renderMap() {
         document.getElementById("mapUpper").setAttribute("href", "");
     }
 
+    document.getElementById("mapNpcs").innerHTML = "";
     for (const npc of currentMap.npcs) {
         renderNpcs(npc)
     }
 
+    document.getElementById("mapObjects").innerHTML = "";
     for (const obj of currentMap.objects) {
         renderObjects(obj);
     }
@@ -118,6 +119,7 @@ function renderMap() {
         renderObjects(obj);
     }
 
+    document.getElementById("mapPaths").innerHTML = "";
     for (const path of currentMap.paths) {
         const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
         rect.setAttribute("x", path.x1 * 64);
@@ -139,6 +141,8 @@ function renderMap() {
 function renderObjects(obj) {
     const data = Objects[obj.name];
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    group.setAttribute("data-x", obj.x);
+    group.setAttribute("data-y", obj.y);
 
     if (data.shadow) {
         const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
@@ -179,10 +183,13 @@ function renderObjects(obj) {
         group.append(image);
     }
 
-    document.getElementById(`${obj.x}-${obj.y}`).appendChild(group);
+    document.getElementById("mapObjects").appendChild(group);
 
     interact(group).draggable({
         listeners: {
+            start(event) {
+                group.parentNode.appendChild(group)
+            },
             move(event) {
                 const map = document.querySelector('#mapSvg');
                 const { x, y } = event.client;
@@ -232,11 +239,16 @@ function renderNpcs(npc) {
     image.setAttribute("width", data.width || 64);
     image.setAttribute("height", data.height || 128);
     group.appendChild(image)
+    group.setAttribute("data-x", npc.x);
+    group.setAttribute("data-y", npc.y);
 
-    document.getElementById(`${npc.x}-${npc.y}`).appendChild(group);
+    document.getElementById("mapNpcs").appendChild(group);
 
-    interact(image).draggable({
+    interact(group).draggable({
         listeners: {
+            start(event) {
+                group.parentNode.appendChild(group)
+            },
             move(event) {
                 const { x, y } = event.client;
                 const map = document.querySelector('#mapSvg');
@@ -269,15 +281,6 @@ function renderNpcs(npc) {
     })
 }
 
-function resetRects() {
-    for (let x = 0; x < 24; x++) {
-        for (let y = 0; y < 14; y++) {
-            document.getElementById(`${x}-${y}`).innerHTML = "";
-        }
-    }
-    document.getElementById("mapPaths").innerHTML = "";
-}
-
 function init() {
     createLists();
     const svg = document.getElementById("mapSvg");
@@ -303,17 +306,15 @@ function init() {
     const paths = document.createElementNS("http://www.w3.org/2000/svg", "g");
     paths.id = "mapPaths";
     svg.appendChild(paths);
-
-    for (let x = 0; x < 24; x++) {
-        for (let y = 0; y < 14; y++) {
-            const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-            g.setAttribute("data-x", x)
-            g.setAttribute("data-y", y)
-            g.id = `${x}-${y}`;
-            svg.appendChild(g);
-        }
-    }
     
+    const objects = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    objects.id = "mapObjects";
+    svg.appendChild(objects);
+
+    const npcs = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    npcs.id = "mapNpcs";
+    svg.appendChild(npcs);
+
     //This is the grid above the map
     const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
     const pattern = document.createElementNS("http://www.w3.org/2000/svg", "pattern");
@@ -415,12 +416,6 @@ function createLists() {
         div.innerHTML += `<span>${data.label || object}</span>`;
         npcList.appendChild(div);
     }
-
-
-
-    
-
-
 }
 
 function getWidthHeigh(type, object) {
