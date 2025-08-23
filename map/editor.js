@@ -1,5 +1,7 @@
+const imageCache = new Map(); //This is for map export
 let currentTab = "objects";
 let tileSize = 64;
+let timeoutId;
 function search() {
     const input = document.getElementById("searchBar").value.trim().replace(" ","_").toLowerCase();
     document.querySelectorAll(`#${currentTab} [data-name]`).forEach(obj=>{
@@ -141,8 +143,8 @@ function renderMap() {
 function renderObjects(obj) {
     const data = Objects[obj.name];
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    group.setAttribute("data-x", obj.x);
-    group.setAttribute("data-y", obj.y);
+    group.setAttribute("data-name", obj.name);
+    group.setAttribute("data-type", "Object");
 
     if (data.shadow) {
         const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
@@ -218,10 +220,11 @@ function renderObjects(obj) {
                     obj.y = mapY;
 
                     const index = currentMap.objects.indexOf(obj);
-                    console.log(index)
                     currentMap.objects.push(currentMap.objects.splice(index, 1)[0]);
                     renderMap();
                 } else {
+                    const index = currentMap.objects.indexOf(obj);
+                    currentMap.objects.splice(index, 1)
                     renderMap();
                 }
             }
@@ -239,8 +242,8 @@ function renderNpcs(npc) {
     image.setAttribute("width", data.width || 64);
     image.setAttribute("height", data.height || 128);
     group.appendChild(image)
-    group.setAttribute("data-x", npc.x);
-    group.setAttribute("data-y", npc.y);
+    group.setAttribute("data-name", npc.name);
+    group.setAttribute("data-type", "NPC");
 
     document.getElementById("mapNpcs").appendChild(group);
 
@@ -272,13 +275,149 @@ function renderNpcs(npc) {
                     const mapY = Math.floor((y - mapBox.y) / (tileSize * 64));
                     npc.x = mapX;
                     npc.y = mapY;
+
+                    const index = currentMap.npcs.indexOf(npc);
+                    currentMap.npcs.push(currentMap.npcs.splice(index, 1)[0]);
                     renderMap()
                 } else {
+                    const index = currentMap.npcs.indexOf(npc);
+                    currentMap.npcs.splice(index, 1)
                     renderMap()
                 }
             }
         }
     })
+}
+
+function debounce() {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(()=>{
+        updateImageOption()
+    }, 500)
+}
+
+function updateImageOption() {
+    const type = document.getElementById("editor-type").value;
+    const width = document.getElementById("editor-width").value ? document.getElementById("editor-width").value : 64;
+    const height = document.getElementById("editor-height").value ? document.getElementById("editor-height").value : type === "NPC" ? 128 : 64
+
+    document.getElementById("editor-image").setAttribute("viewBox",`0 0 ${width} ${height}`)
+    
+    document.getElementById("editor-image-shadow").setAttribute("href", "");
+    document.getElementById("editor-image-upper").setAttribute("href", "");
+    document.getElementById("editor-image-lower").setAttribute("href", "");
+
+
+    if(type === "NPC") {
+        document.getElementById("editor-image-lower").setAttribute("href", "https://flatmmo.com/images/npcs/" + document.getElementById("editor-name").value + "_stand1.png");
+        return;
+    } else if(document.getElementById("editor-url").value) {
+        document.getElementById("editor-image-lower").setAttribute("href", document.getElementById("editor-url").value);
+        return;
+    } else if (document.getElementById("editor-item").checked) {
+        document.getElementById("editor-image-lower").setAttribute("href", "https://flatmmo.com/images/items/" + document.getElementById("editor-name").value + ".png");
+        return;
+    }
+    
+    let path = "https://flatmmo.com/images/objects/";
+
+    if(document.getElementById("editor-shadow").checked) {
+        document.getElementById("editor-image-shadow").setAttribute("href", path + document.getElementById("editor-name").value + "1_shadow.png");
+    }
+
+    if(document.getElementById("editor-upper").checked) {
+        document.getElementById("editor-image-upper").setAttribute("href", path + document.getElementById("editor-name").value + "1_upper.png");
+    }
+
+    if(!document.getElementById("editor-noLower").checked) {
+        document.getElementById("editor-image-lower").setAttribute("href", path + document.getElementById("editor-name").value + "1_lower.png");
+    }
+}
+
+function updateItemOption(type, name) {
+    const item = type === "NPC" ? NPCs[name] : Objects[name];
+    document.getElementById("editor-type").value = type;
+    document.getElementById("editor-name").value = name;
+    document.getElementById("editor-label").value = item.label || "";
+    document.getElementById("editor-description").value = item.description || "";
+    document.getElementById("editor-itemPage").value = item.itemPage || "";
+    document.getElementById("editor-url").value = item.url || "";
+    document.getElementById("editor-width").value = item.width || "";
+    document.getElementById("editor-height").value = item.height || "";
+    document.getElementById("editor-structure").checked = item.structure || "";
+    document.getElementById("editor-item").checked = item.item || "";
+    document.getElementById("editor-upper").checked = item.upper || "";
+    document.getElementById("editor-shadow").checked = item.shadow || "";
+    document.getElementById("editor-noLower").checked = item.noLower || "";
+    document.getElementById("editor-noInspect").checked = item.noInspect || "";
+    updateImageOption()
+    console.log(type, name)
+}
+
+function resetItemOptions() {
+    document.getElementById("editor-type").value = "Object";
+    document.getElementById("editor-name").value = "";
+    document.getElementById("editor-label").value = "";
+    document.getElementById("editor-description").value = "";
+    document.getElementById("editor-itemPage").value = "";
+    document.getElementById("editor-url").value = "";
+    document.getElementById("editor-width").value = "";
+    document.getElementById("editor-height").value = "";
+    document.getElementById("editor-structure").checked = "";
+    document.getElementById("editor-item").checked = "";
+    document.getElementById("editor-upper").checked = "";
+    document.getElementById("editor-shadow").checked = "";
+    document.getElementById("editor-noLower").checked = "";
+    document.getElementById("editor-noInspect").checked = "";
+    updateImageOption()
+}
+
+function saveItemOptions() {
+    let item;
+
+    const type = document.getElementById("editor-type").value;
+    const internalName = document.getElementById("editor-name").value;
+	
+	if(internalName === "") return;
+
+    const displayName = document.getElementById("editor-label").value;
+    const description = document.getElementById("editor-description").value;
+    const itemPage = document.getElementById("editor-itemPage").value;
+    const url = document.getElementById("editor-url").value;
+    const width = document.getElementById("editor-width").value;
+    const height = document.getElementById("editor-height").value;
+    const structure = document.getElementById("editor-structure").checked;
+    const isItem = document.getElementById("editor-item").checked;
+    const upper = document.getElementById("editor-upper").checked;
+    const shadow = document.getElementById("editor-shadow").checked;
+    const noLower = document.getElementById("editor-noLower").checked;
+    const noInspect = document.getElementById("editor-noInspect").checked;
+
+    if(type === "Object") {
+        Objects[internalName] = {};
+        item = Objects[internalName];
+    } else {
+        NPCs[internalName] = {};
+        item = NPCs[internalName];
+    }
+    item.label = displayName || snakeToTitle(internalName);
+	if (description !== "") {
+		item.description = description;
+	}
+	if(itemPage !== "") {
+		item.itemPage = itemPage;
+	}
+	if(url !== "") {
+		item.url = url;
+	}
+	if(itemPage !== "") {
+		item.itemPage = itemPage;
+	}
+	if(itemPage !== "") {
+		item.itemPage = itemPage;
+	}
+
+
 }
 
 function init() {
@@ -342,6 +481,14 @@ function init() {
     window.onresize = ()=>{
         tileSize = Number((mapSvg.getBoundingClientRect().width / 24).toFixed(2)) / 64;
     }
+
+    svg.addEventListener("contextmenu", (e) => {
+        const obj = e.target.closest("[data-name]");
+        if (obj) {
+            e.preventDefault();
+            updateItemOption(obj.dataset.type, obj.dataset.name)
+        }
+    })
 }
 
 function createLists() {
@@ -352,9 +499,9 @@ function createLists() {
 
         const div = document.createElement("div");
         div.id = "list-" + object;
-        div.className = "listItem";
+        div.classList = "listItem draggable";
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.classList = "listItemSvg draggable";
+        svg.classList = "listItemSvg";
         svg.setAttribute("viewBox", `0 0 ${data.width || 64} ${data.height || 64}`);
         svg.setAttribute("data-name", object)
         svg.setAttribute("data-type", data.structure ? "structures" : "objects");
@@ -400,11 +547,11 @@ function createLists() {
         const data = NPCs[npc];
         const div = document.createElement("div");
         div.id = "list-" + npc;
-        div.className = "listItem";
+        div.classList = "listItem draggable";
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("data-name", npc)
         svg.setAttribute("data-type", "npcs");
-        svg.classList = "listItemSvg draggable";
+        svg.classList = "listItemSvg";
         svg.setAttribute("viewBox", `0 0 ${data.width || 64} ${data.height || 128}`);
         const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
         image.setAttribute("href", "https://flatmmo.com/images/npcs/" + npc + "_stand1.png");
@@ -453,6 +600,78 @@ function addToMap(type, item, x, y) {
     }
 }
 
+function snakeToTitle (s) {
+	return s.replace (/^[-_]*(.)/, (_, c) => c.toUpperCase()).replace (/[-_]+(.)/g, (_, c) => ' ' + c.toUpperCase());
+}
+
+async function exportMapImage() {
+    const svgElement = document.getElementById('mapSvg');
+
+    const clonedSvg = svgElement.cloneNode(true);
+    const imageElements = clonedSvg.querySelectorAll('image');
+
+    const conversionPromises = [];
+
+    imageElements.forEach(image => {
+      const originalUrl = image.getAttribute('href');
+      if (originalUrl && originalUrl.startsWith('http')) {
+        let base64Promise;
+
+        if (imageCache.has(originalUrl)) {
+          base64Promise = imageCache.get(originalUrl);
+        } else {
+
+          const proxyUrl = 'https://flatmmo.wiki/custom/proxyImages.php?url=' + encodeURIComponent(originalUrl);
+          base64Promise = fetch(proxyUrl)
+            .then(response => response.blob())
+            .then(blob => new Promise(resolve => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result);
+              reader.readAsDataURL(blob);
+            }));
+
+          imageCache.set(originalUrl, base64Promise);
+        }
+
+        conversionPromises.push(
+          base64Promise.then(base64Data => {
+            image.setAttribute('href', base64Data);
+          })
+        );
+      }
+    });
+
+    await Promise.all(conversionPromises);
+
+    const svgData = new XMLSerializer().serializeToString(clonedSvg);
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+
+    const canvas = document.createElement('canvas');
+    const img = new Image();
+
+    await new Promise(resolve => {
+      img.onload = () => {
+        canvas.width = 1536;
+        canvas.height = 896;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        resolve();
+      };
+      img.src = svgUrl;
+    });
+
+    URL.revokeObjectURL(svgUrl);
+    
+    const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const downloadLink = document.createElement('a');
+    downloadLink.href = URL.createObjectURL(pngBlob);
+    downloadLink.download = 'customMap.png';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+}
+
 init()
 renderMap()
 
@@ -462,7 +681,7 @@ interact('.draggable').draggable({
         start(event) {
             const original = event.target;
 
-            const clone = original.cloneNode(true);
+            const clone = original.children[0].cloneNode(true);
             clone.classList.add('dragging');
             document.body.appendChild(clone);
 
