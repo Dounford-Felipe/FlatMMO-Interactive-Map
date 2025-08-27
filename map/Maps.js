@@ -3,8 +3,6 @@ const Maps = {
 		ingameId: "m1001_1001",
 		displayName: "Everbrook Mayor Front Yard",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 8,
@@ -80,8 +78,6 @@ const Maps = {
 	m1001_1002: {
 		ingameId: "m1001_1002",
 		displayName: "Everbrook Row Boat",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 4,
@@ -139,8 +135,6 @@ const Maps = {
 		ingameId: "m1001_1000",
 		displayName: "Everbrook Cat Lady",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 9,
@@ -233,8 +227,6 @@ const Maps = {
 	m1001_1000_inside: {
 		ingameId: "m1001_1000_inside",
 		displayName: "Everbrook General Store",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 8,
@@ -276,8 +268,6 @@ const Maps = {
 	m1001_1000_inside_basement: {
 		ingameId: "m1001_1000_inside_basement",
 		displayName: "Everbrook General Store Basement",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -333,8 +323,6 @@ const Maps = {
 		ingameId: "m1000_1000",
 		displayName: "Lumberjack House Front Yard",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 19,
@@ -391,8 +379,6 @@ const Maps = {
 	m1001_999: {
 		ingameId: "m1001_999",
 		displayName: "Everbrook Well",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 9,
@@ -459,8 +445,6 @@ const Maps = {
 	m1001_998: {
 		ingameId: "m1001_998",
 		displayName: "Everbrook Entrance",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -535,8 +519,6 @@ const Maps = {
 	m1002_1000: {
 		ingameId: "m1002_1000",
 		displayName: "Everbrook Furnace",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -619,8 +601,6 @@ const Maps = {
 	m1000_1000_inside1: {
 		ingameId: "m1000_1000_inside1",
 		displayName: "Lumberjack's House",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -655,8 +635,6 @@ const Maps = {
 	m1002_998: {
 		ingameId: "m1002_998",
 		displayName: "Starting Area",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -704,8 +682,6 @@ const Maps = {
 	m1000_998: {
 		ingameId: "m1000_998",
 		displayName: "Everbrook Cow Farm",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 23,
@@ -814,8 +790,6 @@ const Maps = {
 	m1000_998_inside: {
 		ingameId: "m1000_998_inside",
 		displayName: "Bob's House",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 9,
@@ -855,8 +829,6 @@ const Maps = {
 	m1002_1000_inside1: {
 		ingameId: "m1002_1000_inside1",
 		displayName: "Everbrook Anvil",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 21,
@@ -961,8 +933,6 @@ const Maps = {
 	m1001_1001_inside1: {
 		ingameId: "m1001_1001_inside1",
 		displayName: "Everbrook Mayor House",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 6,
@@ -998,8 +968,6 @@ const Maps = {
 		ingameId: "m1002_1001",
 		displayName: "Everbrook Center",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1102,8 +1070,6 @@ const Maps = {
 	m1002_1001_sewers: {
 		ingameId: "m1002_1001_sewers",
 		displayName: "Everbrook Sewers Entrance",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 7,
@@ -1159,8 +1125,6 @@ const Maps = {
 	m1002_1000_sewers: {
 		ingameId: "m1002_1000_sewers",
 		displayName: "Sewers Hunting Guide",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 15,
@@ -1212,8 +1176,6 @@ const Maps = {
 	m1002_999_sewers: {
 		ingameId: "m1002_999_sewers",
 		displayName: "Sewers Pipes",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 16,
@@ -1264,8 +1226,6 @@ const Maps = {
 	m1003_1000_sewers: {
 		ingameId: "m1003_1000_sewers",
 		displayName: "Sewers Giant Rat",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1338,8 +1298,6 @@ const Maps = {
 	m1003_999_sewers: {
 		ingameId: "m1003_999_sewers",
 		displayName: "Sewers Goblins",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1384,8 +1342,6 @@ const Maps = {
 	m1004_999_sewers: {
 		ingameId: "m1004_999_sewers",
 		displayName: "Sewers Giant Spiders",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1430,8 +1386,6 @@ const Maps = {
 	m1005_999_sewers: {
 		ingameId: "m1005_999_sewers",
 		displayName: "Sewers Eel",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1465,8 +1419,6 @@ const Maps = {
 	m1002_1002: {
 		ingameId: "m1002_1002",
 		displayName: "Everbrook Graveyard",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -1565,8 +1517,6 @@ const Maps = {
 	m1002_1001_inside2: {
 		ingameId: "m1002_1001_inside2",
 		displayName: "Everbrook Fish Shop",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -1595,8 +1545,6 @@ const Maps = {
 	m1002_1001_inside1: {
 		ingameId: "m1002_1001_inside1",
 		displayName: "Everbrook Bank",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -1634,8 +1582,6 @@ const Maps = {
 	m1003_1001: {
 		ingameId: "m1003_1001",
 		displayName: "Everbrook Chicken Farm",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1685,8 +1631,6 @@ const Maps = {
 	m1004_1001: {
 		ingameId: "m1004_1001",
 		displayName: "Everbrook Farming",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -1998,8 +1942,6 @@ const Maps = {
 	m1005_1001: {
 		ingameId: "m1005_1001",
 		displayName: "Everbrook Wheat Field",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -2368,8 +2310,6 @@ const Maps = {
 	m1005_1001_inside: {
 		ingameId: "m1005_1001_inside",
 		displayName: "Everbrook Cooking Shop",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 11,
@@ -2398,8 +2338,6 @@ const Maps = {
 	m1006_1001: {
 		ingameId: "m1006_1001",
 		displayName: "Willow Forest",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -2452,8 +2390,6 @@ const Maps = {
 	m1006_1000: {
 		ingameId: "m1006_1000",
 		displayName: "Bridge",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -2483,8 +2419,6 @@ const Maps = {
 	m1006_999: {
 		ingameId: "m1006_999",
 		displayName: "Beach",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -2542,8 +2476,6 @@ const Maps = {
 	m1007_999: {
 		ingameId: "m1007_999",
 		displayName: "Beach Quicksand",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -2594,8 +2526,6 @@ const Maps = {
 	m1008_999: {
 		ingameId: "m1008_999",
 		displayName: "Beach Docks",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -2638,8 +2568,6 @@ const Maps = {
 	m1008_990: {
 		ingameId: "m1008_990",
 		displayName: "Dock Haven",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 8,
@@ -2689,8 +2617,6 @@ const Maps = {
 	m1007_999_under1: {
 		ingameId: "m1007_999_under1",
 		displayName: "Beach Cave",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -2724,8 +2650,6 @@ const Maps = {
 	m1007_1000_under1: {
 		ingameId: "m1007_1000_under1",
 		displayName: "Beach Cave Crabs",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -2787,8 +2711,6 @@ const Maps = {
 	m1007_1001_under1: {
 		ingameId: "m1007_1001_under1",
 		displayName: "Beach Cave Spiders",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 2,
@@ -2869,8 +2791,6 @@ const Maps = {
 	m1007_1002_under1: {
 		ingameId: "m1007_1002_under1",
 		displayName: "Beach Cave Ores",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 18,
@@ -2927,8 +2847,6 @@ const Maps = {
 	m1007_1003_under1: {
 		ingameId: "m1007_1003_under1",
 		displayName: "Beach Cave Hideout Entrance",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 15,
@@ -2971,8 +2889,6 @@ const Maps = {
 	m1007_1001: {
 		ingameId: "m1007_1001",
 		displayName: "Forest Bear",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 17,
@@ -3032,8 +2948,6 @@ const Maps = {
 	m1007_1000: {
 		ingameId: "m1007_1000",
 		displayName: "Forest Maple",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 7,
@@ -3087,8 +3001,6 @@ const Maps = {
 	m1007_1002: {
 		ingameId: "m1007_1002",
 		displayName: "Forest Thieves",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 17,
@@ -3144,8 +3056,6 @@ const Maps = {
 	m1007_1003: {
 		ingameId: "m1007_1003",
 		displayName: "Forest Hideout Entrance",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 7,
@@ -3207,8 +3117,6 @@ const Maps = {
 	m1007_1003_thieves_hideout: {
 		ingameId: "m1007_1003_thieves_hideout",
 		displayName: "Thieves Hideout",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 7,
@@ -3281,8 +3189,6 @@ const Maps = {
 	m1008_1003_thieves_hideout: {
 		ingameId: "m1008_1003_thieves_hideout",
 		displayName: "Thieves Hideout Flags",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -3340,8 +3246,6 @@ const Maps = {
 	m1008_1003_thieves_hideout_2: {
 		ingameId: "m1008_1003_thieves_hideout_2",
 		displayName: "Thieves Hideout Hall",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -3415,8 +3319,6 @@ const Maps = {
 	m1007_1003_thieves_hideout_2: {
 		ingameId: "m1007_1003_thieves_hideout_2",
 		displayName: "Thieves Hideout Hungry Thief",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 23,
@@ -3520,8 +3422,6 @@ const Maps = {
 	m1009_1003_thieves_hideout_2: {
 		ingameId: "m1009_1003_thieves_hideout_2",
 		displayName: "Thieves Hideout Shops",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -3556,8 +3456,6 @@ const Maps = {
 	m1008_1004_thieves_hideout_2: {
 		ingameId: "m1008_1004_thieves_hideout_2",
 		displayName: "Thieves Hideout Demon",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 5,
@@ -3587,8 +3485,6 @@ const Maps = {
 	m1008_1001: {
 		ingameId: "m1008_1001",
 		displayName: "Damage Enchanting Area",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -3647,8 +3543,6 @@ const Maps = {
 	m1008_1000: {
 		ingameId: "m1008_1000",
 		displayName: "Derranged Mage",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -3673,8 +3567,6 @@ const Maps = {
 		ingameId: "m1009_1001",
 		displayName: "Mystic Vale Guard",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -3774,8 +3666,6 @@ const Maps = {
 	m1009_1000: {
 		ingameId: "m1009_1000",
 		displayName: "Mystic Vale Graveyard",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 17,
@@ -3882,8 +3772,6 @@ const Maps = {
 	m1009_1002: {
 		ingameId: "m1009_1002",
 		displayName: "Mystic Vale",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 15,
@@ -3957,8 +3845,6 @@ const Maps = {
 	m1009_1002_mayor: {
 		ingameId: "m1009_1002_mayor",
 		displayName: "Mystic Vale Mayor House",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -3987,8 +3873,6 @@ const Maps = {
 	m1009_1002_bank: {
 		ingameId: "m1009_1002_bank",
 		displayName: "Mystic Vale Bank",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4026,8 +3910,6 @@ const Maps = {
 	m1008_1002: {
 		ingameId: "m1008_1002",
 		displayName: "Mystic Vale Orb Source",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 23,
@@ -4066,8 +3948,6 @@ const Maps = {
 	m1010_1002: {
 		ingameId: "m1010_1002",
 		displayName: "Mystic Vale Shops",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 20,
@@ -4146,8 +4026,6 @@ const Maps = {
 	m1010_1002_magic_shop: {
 		ingameId: "m1010_1002_magic_shop",
 		displayName: "Mystic Vale Magic Shop",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4176,8 +4054,6 @@ const Maps = {
 	m1010_1002_general_store: {
 		ingameId: "m1010_1002_general_store",
 		displayName: "Mystic Vale General Store",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 19,
@@ -4207,8 +4083,6 @@ const Maps = {
 	m1011_1002: {
 		ingameId: "m1011_1002",
 		displayName: "Mystic Vale Field",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -4251,8 +4125,6 @@ const Maps = {
 	m1011_1002_under: {
 		ingameId: "m1011_1002_under",
 		displayName: "Mystic Vale Farming",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -4287,8 +4159,6 @@ const Maps = {
 	m1012_1002: {
 		ingameId: "m1012_1002",
 		displayName: "Mystic Vale Mage Barrier",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -4404,8 +4274,6 @@ const Maps = {
 	m1013_1002: {
 		ingameId: "m1013_1002",
 		displayName: "Mystic Vale Red Mages",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -4438,8 +4306,6 @@ const Maps = {
 	m1000_1100: {
 		ingameId: "m1000_1100",
 		displayName: "Jungle",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -4487,8 +4353,6 @@ const Maps = {
 	m1000_1101: {
 		ingameId: "m1000_1101",
 		displayName: "Jungle Beetles",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 14,
@@ -4541,8 +4405,6 @@ const Maps = {
 	m1000_1102: {
 		ingameId: "m1000_1102",
 		displayName: "Jungle Baby Thief",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 13,
@@ -4628,8 +4490,6 @@ const Maps = {
 	m1001_1102: {
 		ingameId: "m1001_1102",
 		displayName: "Jungle Sugarcane",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 0,
@@ -4709,8 +4569,6 @@ const Maps = {
 	m1000_1103: {
 		ingameId: "m1000_1103",
 		displayName: "Jungle Tigers",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 13,
@@ -4752,8 +4610,6 @@ const Maps = {
 	m1000_1104: {
 		ingameId: "m1000_1104",
 		displayName: "Jungle Enchantment Area",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4785,8 +4641,6 @@ const Maps = {
 	m1000_1105: {
 		ingameId: "m1000_1105",
 		displayName: "Jungle Sign",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4818,8 +4672,6 @@ const Maps = {
 	m1000_1106: {
 		ingameId: "m1000_1106",
 		displayName: "Jungle Maze",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4867,8 +4719,6 @@ const Maps = {
 	m1000_1107: {
 		ingameId: "m1000_1107",
 		displayName: "Omboko Entrance",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4911,8 +4761,6 @@ const Maps = {
 	m1000_1108: {
 		ingameId: "m1000_1108",
 		displayName: "Omboko Bondfire",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -4966,8 +4814,6 @@ const Maps = {
 		ingameId: "m1000_1109",
 		displayName: "Omboko Center",
 		upperImg: true,
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 10,
@@ -5056,8 +4902,6 @@ const Maps = {
 	m1000_1109_bank: {
 		ingameId: "m1000_1109_bank",
 		displayName: "Omboko Bank",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 9,
@@ -5096,8 +4940,6 @@ const Maps = {
 	m999_1109: {
 		ingameId: "m999_1109",
 		displayName: "Omboko Fire Spirit",
-		height: 14,
-		width: 24,
 		paths: [
 			{
 				x1: 23,
