@@ -5,7 +5,7 @@ let trueTile = 64;
 let timeoutId;
 let mapTimeout;
 function search() {
-    const input = document.getElementById("searchBar").value.trim().replace(" ","_").toLowerCase();
+    const input = document.getElementById("searchBar").value.trim().replaceAll(" ","_").toLowerCase();
     document.querySelectorAll(`#${currentTab} [data-name]`).forEach(obj=>{
         if(!obj.dataset.name.includes(input)) {
             obj.parentElement.style.display = "none"
@@ -441,19 +441,6 @@ function saveItemOptions() {
     console.log("added", type, item)
 }
 
-function changePathDestination(path) {
-    let destination = (prompt("Enter the path destination (m1002_1001)", path.destination) || "").trim().replaceAll(" ", "_");
-
-    if(destination === "") {return}
-
-    if(destination[0] !== "m") {
-        destination = "m" + destination;
-    }
-
-    path.destination = destination;
-
-}
-
 function newMap() {
     currentMap = {
         ingameId: "",
@@ -467,11 +454,12 @@ function newMap() {
     document.getElementById("mapId").value = "";
     document.getElementById("mapName").value = "";
     document.getElementById("hasUpper").checked = false;
+    document.getElementById("allPaths").innerHTML = "";
     renderMap();
 }
 
 function addMap() {
-    let mapId = document.getElementById("mapId").value;
+    let mapId = document.getElementById("mapId").value.trim().replaceAll(" ","_");
 
     if(mapId === "") {return};
 
@@ -487,7 +475,7 @@ function saveAllMaps() {
     const params = {
 		action: 'edit',
 		title: 'MediaWiki:InteractiveMap/Maps.js',
-		text: 'const Maps = ' + JSON.stringify(Maps),
+		text: 'const Maps = ' + JSON.stringify(Maps, null, "\t"),
         summary: "Maps data saved by Map Editor via API",
 		format: 'json'
 	};
@@ -502,7 +490,7 @@ function saveItems() {
     const objParams = {
 		action: 'edit',
 		title: 'MediaWiki:InteractiveMap/Objects.js',
-		text: 'const Objects = ' + JSON.stringify(Objects),
+		text: 'const Objects = ' + JSON.stringify(Objects, null, "\t"),
         summary: "Objects data saved by Map Editor via API",
 		format: 'json'
 	};
@@ -513,7 +501,7 @@ function saveItems() {
     const npcParams = {
 		action: 'edit',
 		title: 'MediaWiki:InteractiveMap/NPCs.js',
-		text: 'const NPCs = ' + JSON.stringify(NPCs),
+		text: 'const NPCs = ' + JSON.stringify(NPCs, null, "\t"),
         summary: "NPCs data saved by Map Editor via API",
 		format: 'json'
 	};
@@ -916,6 +904,8 @@ function init() {
     toggleOptionsBtn.onclick = () => toggleOptions();
     bottomBar.appendChild(toggleOptionsBtn);
 
+    document.querySelectorAll("input").forEach(el=>el.setAttribute("autocomplete","off"))
+
     window.onresize = ()=>{
         tileSize = Number((mapSvg.getBoundingClientRect().width / 24).toFixed(2)) / 64;
         trueTile = tileSize * 64;
@@ -1039,13 +1029,18 @@ function updatePaths() {
     document.querySelectorAll("#allPaths div").forEach(el=>{
         const inputs = Array.from(el.querySelectorAll("input:not(:last-child)")).map(inp => inp.value);
         if(inputs.includes("")){return}
+
+        let destination = inputs[4].trim().replaceAll(" ", "_");
+        if (destination[0] !== "m") {
+            destination = "m" + destination
+        }
         
         const path = {
             x1: parseInt(inputs[0]),
             x2: parseInt(inputs[1]),
             y1: parseInt(inputs[2]),
             y2: parseInt(inputs[3]),
-            destination: inputs[4],
+            destination,
             ignoreDraw: el.querySelector("input:last-child").checked,
         }
         currentMap.paths.push(path)
@@ -1061,38 +1056,43 @@ function addPath(path) {
     x1input.type = "number";
     x1input.min = "0";
     x1input.max = "23";
+    x1input.setAttribute("autocomplete","off");
     x1input.oninput = () => updatePaths();
-
+    
     const x2span = document.createElement("span");
     x2span.innerText = "X2";
     const x2input = document.createElement("input");
     x2input.type = "number";
     x2input.min = "0";
     x2input.max = "23";
+    x2input.setAttribute("autocomplete","off");
     x2input.oninput = () => updatePaths();
-
+    
     const y1span = document.createElement("span");
     y1span.innerText = "Y1";
     const y1input = document.createElement("input");
     y1input.type = "number";
     y1input.min = "0";
     y1input.max = "13";
+    y1input.setAttribute("autocomplete","off");
     y1input.oninput = () => updatePaths();
-
+    
     const y2span = document.createElement("span");
     y2span.innerText = "Y2";
     const y2input = document.createElement("input");
     y2input.type = "number";
     y2input.min = "0";
     y2input.max = "13";
+    y2input.setAttribute("autocomplete","off");
     y2input.oninput = () => updatePaths();
-
+    
     const destspan = document.createElement("span");
     destspan.innerText = "Destination";
     const destinput = document.createElement("input");
     destinput.type = "text";
     destinput.min = "0";
     destinput.max = "13";
+    destinput.setAttribute("autocomplete","off");
     destinput.oninput = () => updatePaths();
 
     const ignorespan = document.createElement("span");
