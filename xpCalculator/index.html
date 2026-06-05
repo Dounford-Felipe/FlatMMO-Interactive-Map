@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="xpCalculator"></div>
+    <script>
+const LEVELS = [
+0,0,108,177,265,380,527,717,956,1254,1622,2068,2605,3245,4000,4885,5913,7100,8464,10022,11794,13799,16060,18599,21442,24614,28145,32063,36400,41191,46470,52277,58652,65637,73279,81625,90728,100642,111424,123135,135841,149611,164516,180634,198047,216840,237105,258938,282440,307721,334893,364077,395399,428994,465003,503577,544871,589054,636300,686794,740732,798320,859775,925326,995213,1069691,1149027,1233503,1323417,1419081,1520824,1628993,1743952,1866086,1995798,2133515,2279683,2434772,2599278,2773721,2958649,3154637,3362289,3582243,3815166,4061762,4322767,4598959,4891153,5200203,5527011,5872521,6237725,6623665,7031436,7462185,7917120,8397507,8904674,9440017,10004999
+];
+function init() {
+    const parentDiv = document.getElementById("xpCalculator");
+
+    const currentLabel = document.createElement("label");
+    currentLabel.textContent = "Current XP:";
+    const currentInput = document.createElement("input");
+    currentInput.type = "number";
+    currentInput.id = "currentXp"
+    currentInput.onchange = () => calcLevel();
+    currentLabel.htmlFor = "currentXp";
+    parentDiv.appendChild(currentLabel);
+    parentDiv.appendChild(currentInput);
+
+    const targetLabel = document.createElement("label");
+    targetLabel.textContent = "Target Level:";
+    const targetInput = document.createElement("input");
+    targetInput.type = "number";
+    targetInput.id = "targetLevel";
+    targetInput.onchange = () => calcLevel();
+    targetLabel.htmlFor = "targetLevel";
+    parentDiv.appendChild(targetLabel);
+    parentDiv.appendChild(targetInput);
+
+    const actionXpLabel = document.createElement("label");
+    actionXpLabel.textContent = "XP Per Action:";
+    const actionXpInput = document.createElement("input");
+    actionXpInput.type = "number";
+    actionXpInput.id = "xpPerAction";
+    actionXpInput.onchange = () => calcLevel();
+    actionXpLabel.htmlFor = "xpPerAction";
+    parentDiv.appendChild(actionXpLabel);
+    parentDiv.appendChild(actionXpInput);
+
+    const remainingLabel = document.createElement("label");
+    remainingLabel.textContent = "Remaining XP:";
+    const remainingInput = document.createElement("input");
+    remainingInput.type = "number";
+    remainingInput.id = "remainingXp"
+    remainingInput.disabled = true;
+    remainingInput.value = 0;
+    remainingLabel.htmlFor = "remainingXp"
+    parentDiv.appendChild(remainingLabel);
+    parentDiv.appendChild(remainingInput);
+
+    const actionsRequiredLabel = document.createElement("label");
+    actionsRequiredLabel.textContent = "Actions Required:";
+    const actionsRequiredInput = document.createElement("input");
+    actionsRequiredInput.type = "number";
+    actionsRequiredInput.id = "actionsRequired";
+    actionsRequiredInput.disabled = true;
+    actionsRequiredInput.value = 0;
+    actionsRequiredLabel.htmlFor = "actionsRequired";
+    parentDiv.appendChild(actionsRequiredLabel);
+    parentDiv.appendChild(actionsRequiredInput);
+}
+function calcLevel() {
+    const targetLevel = parseInt(document.getElementById("targetLevel").value) || 0;
+    const xp = parseInt(document.getElementById("currentXp").value) || 0;
+    const xpPerAction = parseInt(document.getElementById("xpPerAction").value) || 0;
+    const xpRequired = document.getElementById("remainingXp");
+    const actionsRequired = document.getElementById("actionsRequired");
+    let xpRequiredValue = 0;
+    let actionsRequiredValue = 0;
+
+    const required = LEVELS[targetLevel] - xp;
+    if(required > 0) {
+        xpRequiredValue = required;
+        if (xpPerAction) {
+            actionsRequiredValue = Math.ceil(required / xpPerAction);
+        }
+    }
+
+    xpRequired.value = xpRequiredValue.toLocaleString("en-US");
+    actionsRequired.value = actionsRequiredValue.toLocaleString("en-US");
+}
+
+init()
+    </script>
+</body>
+</html>
