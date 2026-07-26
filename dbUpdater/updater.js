@@ -4,6 +4,7 @@ let imageData;
 let enemiesData;
 let oldEnemies = []
 let updatedEnemies = [];
+let newEnemies = [];
 
 async function init() {
 	const dbResponse = await fetch('https://flatmmo.wiki/custom/proxyImages.php?url=https://flatmmo.com/db/', {
@@ -40,9 +41,7 @@ async function init() {
 	fetchBtn.innerText = "Fetch and Update";
 	fetchBtn.addEventListener("click", ()=> {updateEnemyDB()});
 	dbDiv.appendChild(fetchBtn);
-}
 
-async function updateEnemyDB() {
 	enemiesData.forEach((enemy, index) => {
 		const enemyInfo = [enemy.name, "Others", enemy.max_hit, enemy.accuracy, enemy.defence, enemy.magic_defence, enemy.hp, enemy.weakness, []]
 		if(enemy.collection_log === "boss") {
@@ -68,24 +67,52 @@ async function updateEnemyDB() {
 					enemy[10] = oldEnemies[oldIndex][10]; //This is the custom image path
 				}
 			} else {
-				const params = {
-					action: 'edit',
-					title: titleCase(enemy[0]),
-					text: `{{Enemy_Infobox}}
-{{Enemy_Loot}}
-{{Enemy_Category}}`,
-					summary: `Added ${enemy[0]} page using game files via API`,
-					format: "json"
-				};
-
-				api.postWithToken( 'csrf', params ).done( function ( data ) {
-					console.log( data );
-				} );
-				console.log(enemy)
+				newEnemies.push(enemy);
 			}
 		} catch(err) {
 			console.log(enemy, err.message);
 		}
+	})
+
+	const areaEnemies = document.getElementById("areaEnemies");
+	areaEnemies.innerHTML = `<table>
+		<tbody>
+			<tr>
+				<th>Enemy</th>
+				<th>Area</th>
+			</tr>
+			${updatedEnemies.map(enemy => {
+				return `<tr data-name="${enemy[0]}"><td>${titleCase(enemy[0])}</td><td><input value="${enemy[1]}"></td></tr>`
+			}).join("")}
+		</tbody>
+	</table>`
+}
+
+async function updateEnemyDB() {
+	const enemiesTr = document.querySelectorAll("tr:not(:first-child)");
+	enemiesTr.forEach(tr => {
+		const enemyName = tr.getAttribute("data-name")
+		const area = tr.querySelector("input").value;
+
+		const enemy = updatedEnemies.find(e => e[0] === enemyName);
+		enemy[1] = area;
+	})
+
+	newEnemies.forEach(enemy => {
+		const params = {
+			action: 'edit',
+			title: titleCase(enemy[0]),
+			text: `{{Enemy_Infobox}}
+{{Enemy_Loot}}
+{{Enemy_Category}}`,
+			summary: `Added ${enemy[0]} page using game files via API`,
+			format: "json"
+		};
+
+		api.postWithToken( 'csrf', params ).done( function ( data ) {
+			console.log( data );
+		} );
+		console.log(enemy)
 	})
 
 	
