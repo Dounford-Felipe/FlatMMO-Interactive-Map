@@ -1,3 +1,5 @@
+const api = new mw.Api();
+
 let imageData;
 let enemiesData;
 let oldEnemies = []
@@ -11,7 +13,7 @@ async function init() {
 	imageData = await dbResponse.text();
 
 	//This data comes from the game server
-	const monstersResponse = await fetch('https://flatmmo.com/data/monsters.json', {
+	const monstersResponse = await fetch('https://flatmmo.wiki/custom/proxyImages.php?url=https://flatmmo.com/data/monsters.json', {
 	    method: 'GET',
 	    headers: {
 	        'Content-Type': 'application/json',
@@ -56,16 +58,33 @@ async function updateEnemyDB() {
 	})
 
 	//Add info that is not auto generated
-	oldEnemies.forEach(enemy => {
+	updatedEnemies.forEach(enemy => {
 		try {
-			const newIndex = updatedEnemies.findIndex(e => e[0] === enemy[0])
-			updatedEnemies[newIndex][1] = enemy[1]; //This is the area
-			if(enemy[10]) {
-				updatedEnemies[newIndex][9] = enemy[9] || false; //In case it doesn't have it already
-				updatedEnemies[newIndex][10] = enemy[10]; //This is the custom image path
+			const oldIndex = oldEnemies.findIndex(e => e[0] === enemy[0])
+			if(oldIndex !== -1) {
+				enemy[1] = oldEnemies[oldIndex][1]; //This is the area
+				if(oldEnemies[oldIndex][10]) {
+					enemy[9] = oldEnemies[oldIndex][9] || false; //In case it doesn't have it already
+					enemy[10] = oldEnemies[oldIndex][10]; //This is the custom image path
+				}
+			} else {
+				const params = {
+					action: 'edit',
+					title: titleCase(enemy[0]),
+					text: `{{Enemy_Infobox}}
+{{Enemy_Loot}}
+{{Enemy_Category}}`,
+					summary: `Added ${enemy[0]} page using game files via API`,
+					format: "json"
+				};
+
+				api.postWithToken( 'csrf', params ).done( function ( data ) {
+					console.log( data );
+				} );
+				console.log(enemy)
 			}
-		} catch(error) {
-			console.log(enemy)
+		} catch(err) {
+			console.log(enemy, err.message);
 		}
 	})
 
@@ -83,7 +102,7 @@ return ` + JSON.stringify(updatedEnemies).replaceAll("[","{")
 
 async function updateEnemiesNavbox() {
 	const areas = {};
-	let enemiesNavbox =`{| class="flat-navbox mw-collapsible" style="width:100%"
+	let enemiesNavbox =`{| class="wikitable mw-collapsible mw-collapsed enemiesNavbox" style="width:100%"
 ! colspan="2"| [[File:Silkfang.png|25px|link=]] [[Enemies]] [[File:Silkfang.png|25px|link=]]`
 	updatedEnemies.forEach(enemy => {
 		const area = enemy[1] || "Others";
@@ -108,7 +127,6 @@ async function updateEnemiesNavbox() {
 }
 
 async function postWithAPI(title, Content) {
-	const api = new mw.Api();
     const params = {
 		action: 'edit',
 		title: title,
@@ -123,7 +141,6 @@ async function postWithAPI(title, Content) {
 }
 
 async function updateImages() {
-	const api = new mw.Api();
 	let images = [];
 
 	const items = imageData.matchAll(/src="..\/images(.*?).png/g);
