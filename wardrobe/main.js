@@ -54,9 +54,10 @@ const wardrobeItems = {
 		"noctyrix_mask",
 		"rogue_archer_hood",
 
-		"• Melee •",
+		"• Magic •",
 		"deranged_mask",
 		"phantos_deranged_mask",
+		"rogue_mage_hood",
 
 		"• Hunting •",
 		"hunting_mask",
@@ -119,6 +120,7 @@ const wardrobeItems = {
 		"blue_mage_top",
 		"red_mage_top",
 		"desert_mage_top",
+		"rogue_mage_top",
 
 		"• Others •",
 		"prospector_top",
